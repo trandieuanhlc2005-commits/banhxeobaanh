@@ -153,5 +153,28 @@
     gal.appendChild(a);
   });
 
+  // Bản đồ: tự hiện khi khách cuộn tới; có nút bấm để hiện ngay
+  var map = document.querySelector("[data-map-src]");
+  function napBanDo() {
+    if (!map || map.querySelector("iframe")) return;
+    var f = document.createElement("iframe");
+    f.title = "Bản đồ đến Bánh Xèo Bà Anh";
+    f.src = map.getAttribute("data-map-src");
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    map.appendChild(f);
+    map.classList.add("co-ban-do");
+  }
+  if (map) {
+    map.querySelector("[data-map-load]").addEventListener("click", napBanDo);
+    var thatSu = /(^|\.)banhxeobaanh\.com$|github\.io$|^localhost$/.test(location.hostname);
+    if (thatSu && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { napBanDo(); io.disconnect(); }
+      }, { rootMargin: "300px" });
+      io.observe(map);
+    }
+  }
+
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
 })();

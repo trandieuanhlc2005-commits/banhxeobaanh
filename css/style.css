@@ -119,8 +119,13 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .visit dd{margin:0;color:var(--ink-2)}
 .hours-line{display:block}
 .phone{font-size:24px;font-weight:800;text-decoration:none;color:var(--ink)}
-.map{border-radius:24px;overflow:hidden;background:#E6DCC8;min-height:360px}
-.map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.map{position:relative;border-radius:24px;overflow:hidden;min-height:380px;background-color:#EFE6D3;background-image:linear-gradient(28deg,transparent 46%,#fff 46%,#fff 50%,transparent 50%),linear-gradient(118deg,transparent 60%,#fff 60%,#fff 63%,transparent 63%),linear-gradient(#E4D8BF 1px,transparent 1px),linear-gradient(90deg,#E4D8BF 1px,transparent 1px);background-size:100% 100%,100% 100%,48px 48px,48px 48px}
+.map-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center}
+.map-ten{margin:4px 0 0;font-weight:800;font-size:22px}
+.map-dc{margin:0 0 14px;color:var(--ink-2)}
+.map-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.map-btns .btn-outline{background:var(--cream)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 
 /* Footer */
 .site-footer{background:#15110D;color:#D9CBB0;font-size:14px}
