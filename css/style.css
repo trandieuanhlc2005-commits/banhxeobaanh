@@ -124,6 +124,8 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .story img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
 .story .eyebrow{color:var(--accent)}
 .story p{font-size:17px;line-height:1.7;color:#D9CBB0}
+.story h2+p{margin-top:18px}.story p+p{margin-top:14px}
+.story .story-quote{margin-top:22px;padding-left:18px;border-left:4px solid var(--accent);color:var(--cream);font-weight:600;font-style:italic}
 .tags{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .tags li{border:1px solid rgba(242,182,50,.5);color:var(--accent);padding:8px 14px;border-radius:999px;font-size:14px}
 
