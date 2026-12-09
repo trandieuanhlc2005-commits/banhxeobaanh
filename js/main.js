@@ -64,7 +64,7 @@
   var empty = document.querySelector("[data-empty]");
   var input = document.getElementById("tim-mon");
   var nhom = "";
-  var cards = MENU.map(function (m) {
+  var cards = MENU.filter(function (m) { return !m.chiDacTrung; }).map(function (m) {
     var c = card(m);
     c.dataset.nhom = m.nhom;
     c.dataset.key = boDau(m.ten + " " + m.loai + " " + m.mota);
@@ -72,7 +72,7 @@
     grid.appendChild(c);
     return c;
   });
-  function demMon(id) { return MENU.filter(function (m) { return m.nhom === id; }).length; }
+  function demMon(id) { return MENU.filter(function (m) { return m.nhom === id && !m.chiDacTrung; }).length; }
   function tenNhom(id) { var n = NHOM.filter(function (x) { return x[0] === id; })[0]; return n ? n[1] : ""; }
 
   NHOM.forEach(function (n) {

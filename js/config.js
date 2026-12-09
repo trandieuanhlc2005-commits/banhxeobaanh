@@ -22,5 +22,6 @@ window.QUAN = {
   },
 
   /* Tên các món hiện ở mục "Món đặc trưng" (đúng tên trong menu-data.js). */
-  monDacTrung: ["Bánh Xèo Thịt Lợn", "Bánh Tôm", "Nem Nướng", "Phở Cuốn"]
+  monDacTrung: ["Bánh Xèo Thịt Lợn", "Bánh Tôm", "Nem Nướng", "Phở Cuốn",
+    "Bánh Mỳ Chảo Thường", "Mỳ Cay Kim Chi Thập Cẩm", "Cơm Gà Đùi", "Pizza Thập Cẩm (Pizza Home)"]
 };
