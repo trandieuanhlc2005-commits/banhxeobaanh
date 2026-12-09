@@ -94,6 +94,13 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .order:hover{background:var(--clay)}
 .empty{padding:24px 0;font-size:17px}
 
+.order-note{margin:4px 0 0;font-size:14px;font-weight:500}
+.muted{margin:0;color:var(--muted)}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.poster{display:flex;flex-direction:column;gap:8px;text-decoration:none;font-weight:600;font-size:15px}
+.poster img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:14px;background:var(--sand);box-shadow:0 2px 8px rgba(31,26,20,.12);transition:transform .15s}
+.poster:hover img{transform:translateY(-3px)}
+
 /* Story */
 .story{background:var(--ink);color:var(--cream);margin-top:88px}
 .story-inner{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding-top:88px;padding-bottom:88px}
@@ -130,6 +137,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
   .story-inner{gap:32px;padding-top:64px;padding-bottom:64px}
 }
 @media (max-width:600px){
+  .posters{grid-template-columns:1fr 1fr;gap:12px}
   .wrap{padding:0 18px}
   .brand small{display:none}
   .header-inner .btn{display:none}
