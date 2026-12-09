@@ -98,7 +98,7 @@ window.MENU = [
   {"ten": "Salad Hoa Quả", "nhom": "tron", "loai": "Salad", "gia": "45.000₫/suất", "mota": "", "anh": "images/mon/salad-hoa-qua.webp"},
   {"ten": "Salad Lườn Ngỗng Hun Khói", "nhom": "tron", "loai": "Salad", "gia": "65.000₫/suất", "mota": "", "anh": "images/mon/salad-luon-ngong-hun-khoi.webp"},
   {"ten": "Salad Rau Trộn", "nhom": "tron", "loai": "Salad", "gia": "45.000₫/suất", "mota": "", "anh": "images/mon/salad-rau-tron.webp"},
-  {"ten": "Trà Sữa", "nhom": "nuoc", "loai": "Trà sữa & đá xay", "gia": "M 35.000₫ · L 45.000₫", "mota": "Size M 400ml, L 700ml. Vị: matcha, Thái xanh, socola, bạc hà, dâu, đào, chanh leo, việt quất, đường đen, trà sữa nướng, khoai môn.", "anh": ""},
+  {"ten": "Trà Sữa", "nhom": "nuoc", "loai": "Trà sữa & đá xay", "gia": "M 35.000₫ · L 50.000₫", "mota": "Size M 400ml, L 700ml. Vị: matcha, Thái xanh, socola, bạc hà, dâu, đào, chanh leo, việt quất, đường đen, trà sữa nướng, khoai môn.", "anh": ""},
   {"ten": "Đá Xay", "nhom": "nuoc", "loai": "Trà sữa & đá xay", "gia": "45.000₫", "mota": "Vị: socola, việt quất, matcha, dâu, bạc hà, cafe, khoai môn, đào, caramen, cookies cream.", "anh": ""},
   {"ten": "Trà Sen Vàng Kem Machiato", "nhom": "nuoc", "loai": "Trà kem machiato", "gia": "40.000₫", "mota": "", "anh": ""},
   {"ten": "Hồng Trà Kem Machiato", "nhom": "nuoc", "loai": "Trà kem machiato", "gia": "40.000₫", "mota": "", "anh": ""},
