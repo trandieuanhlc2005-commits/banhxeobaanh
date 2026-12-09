@@ -22,18 +22,5 @@ window.QUAN = {
   },
 
   /* Tên các món hiện ở mục "Món đặc trưng" (đúng tên trong menu-data.js). */
-  /* Ảnh đại diện cho từng nhóm món ở trang chủ. */
-  anhNhom: {
-    banh: "images/mon/banh-xeo-thit-lon.webp",
-    my: "images/mon/my-cay-kim-chi-hai-san.webp",
-    pizza: "images/mon/pizza-xuc-xich-y.webp",
-    ga: "images/mon/canh-ga-chien.webp",
-    com: "images/mon/com-rang-hai-san.webp",
-    "an-vat": "images/mon/tokboki-thuong.webp",
-    tron: "images/mon/nom-bo-kho.webp",
-    nuoc: "images/mon/sinh-to-bo-mang-cau.webp",
-    kem: "images/mon/salad-hoa-qua.webp"
-  },
-
   monDacTrung: ["Bánh Xèo Thịt Lợn", "Bánh Tôm", "Nem Nướng", "Phở Cuốn"]
 };

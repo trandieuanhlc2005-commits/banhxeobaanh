@@ -64,7 +64,6 @@
   var empty = document.querySelector("[data-empty]");
   var input = document.getElementById("tim-mon");
   var nhom = "";
-  var ANH_NHOM = Q.anhNhom || {};
   var cards = MENU.map(function (m) {
     var c = card(m);
     c.dataset.nhom = m.nhom;
@@ -83,15 +82,10 @@
     // Ô nhóm món ở trang chủ
     var t = el("a", "tile");
     t.href = "#nhom-" + n[0];
-    var fig = el("div", "tile-img");
-    var anh = ANH_NHOM[n[0]];
-    if (anh) { var im = el("img"); im.src = anh; im.alt = ""; im.width = 400; im.height = 300; im.loading = "lazy"; fig.appendChild(im); }
-    else fig.classList.add("no-img");
-    t.appendChild(fig);
     var b = el("div", "tile-body");
     b.appendChild(el("h3", null, n[1]));
     b.appendChild(el("span", "tile-sl", count + " món"));
-    b.appendChild(el("span", "tile-mo", "Xem món →"));
+    b.appendChild(el("span", "tile-mo", "→"));
     t.appendChild(b);
     tiles.appendChild(t);
     // Nút chuyển nhanh giữa các nhóm khi đang xem chi tiết
