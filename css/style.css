@@ -27,7 +27,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .btn-outline:hover{background:var(--ink);color:var(--cream)}
 
 /* Header */
-.site-header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream)}
+.site-header{position:sticky;top:0;z-index:50;background:#4B2A1A;color:var(--cream)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand-logo{width:56px;height:56px;border-radius:50%;flex:none}
