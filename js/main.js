@@ -140,19 +140,6 @@
     st.hidden = false;
   }
 
-  // Menu bản in
-  var gal = document.querySelector("[data-posters]");
-  (Q.menuIn || []).forEach(function (p) {
-    var a = el("a", "poster");
-    a.href = p.anh; a.target = "_blank"; a.rel = "noopener";
-    var img = el("img");
-    img.src = p.anh; img.alt = "Menu " + p.ten + " của Bánh Xèo Bà Anh"; img.loading = "lazy";
-    img.width = p.w; img.height = p.h;
-    a.appendChild(img);
-    a.appendChild(el("span", null, p.ten));
-    gal.appendChild(a);
-  });
-
   // Bản đồ: tự hiện khi khách cuộn tới; có nút bấm để hiện ngay
   var map = document.querySelector("[data-map-src]");
   function napBanDo() {
