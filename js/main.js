@@ -55,44 +55,89 @@
     if (m) feat.appendChild(card(m, true));
   });
 
-  // Thực đơn + lọc + tìm
+  // Thực đơn: trang chủ chỉ hiện các nhóm món; bấm vào nhóm mới hiện món chi tiết
   var grid = document.querySelector("[data-menu]");
   var filters = document.querySelector("[data-filters]");
+  var tiles = document.querySelector("[data-nhom-tiles]");
+  var head = document.querySelector("[data-nhom-head]");
+  var headTen = document.querySelector("[data-nhom-ten]");
   var empty = document.querySelector("[data-empty]");
   var input = document.getElementById("tim-mon");
-  var nhom = "banh";
+  var nhom = "";
+  var ANH_NHOM = Q.anhNhom || {};
   var cards = MENU.map(function (m) {
     var c = card(m);
     c.dataset.nhom = m.nhom;
     c.dataset.key = boDau(m.ten + " " + m.loai + " " + m.mota);
+    c.hidden = true;
     grid.appendChild(c);
     return c;
   });
+  function demMon(id) { return MENU.filter(function (m) { return m.nhom === id; }).length; }
+  function tenNhom(id) { var n = NHOM.filter(function (x) { return x[0] === id; })[0]; return n ? n[1] : ""; }
+
   NHOM.forEach(function (n) {
-    var count = n[0] === "tat-ca" ? MENU.length : MENU.filter(function (m) { return m.nhom === n[0]; }).length;
+    if (n[0] === "tat-ca") return;
+    var count = demMon(n[0]);
     if (!count) return;
-    var btn = el("button", "filter");
-    btn.type = "button";
+    // Ô nhóm món ở trang chủ
+    var t = el("a", "tile");
+    t.href = "#nhom-" + n[0];
+    var fig = el("div", "tile-img");
+    var anh = ANH_NHOM[n[0]];
+    if (anh) { var im = el("img"); im.src = anh; im.alt = ""; im.width = 400; im.height = 300; im.loading = "lazy"; fig.appendChild(im); }
+    else fig.classList.add("no-img");
+    t.appendChild(fig);
+    var b = el("div", "tile-body");
+    b.appendChild(el("h3", null, n[1]));
+    b.appendChild(el("span", "tile-sl", count + " món"));
+    b.appendChild(el("span", "tile-mo", "Xem món →"));
+    t.appendChild(b);
+    tiles.appendChild(t);
+    // Nút chuyển nhanh giữa các nhóm khi đang xem chi tiết
+    var btn = el("a", "filter");
+    btn.href = "#nhom-" + n[0];
+    btn.dataset.nhom = n[0];
     btn.textContent = n[1] + " ";
     btn.appendChild(el("span", "count", String(count)));
-    btn.setAttribute("aria-pressed", n[0] === nhom ? "true" : "false");
-    btn.addEventListener("click", function () {
-      nhom = n[0];
-      filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
-      apply();
-    });
     filters.appendChild(btn);
   });
+
   function apply() {
     var q = boDau(input.value.trim()), shown = 0;
+    var xemChiTiet = !!(q || nhom);
+    tiles.hidden = xemChiTiet;
+    head.hidden = !xemChiTiet;
+    filters.hidden = !xemChiTiet;
+    headTen.textContent = q ? "Kết quả tìm kiếm" : tenNhom(nhom);
+    filters.querySelectorAll("a").forEach(function (a) { a.setAttribute("aria-current", !q && a.dataset.nhom === nhom ? "true" : "false"); });
     cards.forEach(function (c) {
-      var ok = q ? c.dataset.key.indexOf(q) !== -1 : (nhom === "tat-ca" || c.dataset.nhom === nhom);
+      var ok = q ? c.dataset.key.indexOf(q) !== -1 : (nhom !== "" && c.dataset.nhom === nhom);
       c.hidden = !ok;
       if (ok) shown++;
     });
-    empty.hidden = shown > 0;
+    empty.hidden = !xemChiTiet || shown > 0;
   }
+  function docHash(cuon) {
+    var m = location.hash.match(/^#nhom-([\w-]+)$/);
+    var moi = m && demMon(m[1]) ? m[1] : "";
+    if (moi !== nhom || cuon) {
+      nhom = moi;
+      if (nhom) input.value = "";
+      apply();
+      if (nhom || cuon) document.getElementById("thuc-don").scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", function () { docHash(location.hash.indexOf("#nhom-") === 0 || location.hash === "#thuc-don"); });
+  document.querySelector("[data-nhom-back]").addEventListener("click", function (e) {
+    e.preventDefault();
+    input.value = "";
+    history.pushState(null, "", "#thuc-don");
+    nhom = ""; apply();
+    document.getElementById("thuc-don").scrollIntoView();
+  });
   input.addEventListener("input", apply);
+  docHash(false);
   apply();
 
   // Kênh đặt món & mạng xã hội

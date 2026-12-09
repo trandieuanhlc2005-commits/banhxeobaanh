@@ -126,7 +126,12 @@
         <input id="tim-mon" type="search" placeholder="Ví dụ: bánh xèo, mỳ cay, trà sữa…" autocomplete="off">
       </div>
     </div>
-    <div class="filters" role="group" aria-label="Lọc theo nhóm món" data-filters></div>
+    <div class="tiles" data-nhom-tiles></div>
+    <div class="nhom-head" data-nhom-head hidden>
+      <a class="back" href="#thuc-don" data-nhom-back>← Tất cả nhóm món</a>
+      <h3 data-nhom-ten></h3>
+    </div>
+    <nav class="filters" aria-label="Chuyển nhóm món" data-filters hidden></nav>
     <div class="grid" data-menu aria-live="polite"></div>
     <p class="empty" data-empty hidden>Không tìm thấy món phù hợp. Anh chị gọi <a href="tel:0966422422">0966 422 422</a> để hỏi thêm nhé.</p>
   </section>
