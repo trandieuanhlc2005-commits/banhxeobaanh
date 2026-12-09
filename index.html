@@ -77,7 +77,7 @@
       <p class="lead">Bánh xèo, bánh tôm, nem nướng chuẩn vị nhà làm, cùng mỳ cay, pizza và gà rán cho cả nhà. Ăn tại quán 067–069 Ngô Quyền hoặc đặt mang về.</p>
       <div class="actions">
         <a class="btn btn-dark" href="#thuc-don">Xem thực đơn</a>
-        <a class="btn btn-outline" href="#dat-mon">Đặt món ngay</a>
+        <a class="btn btn-outline" href="#thuc-don">Đặt món online</a>
       </div>
       <ul class="facts">
         <li><b>100+ món</b>bánh, mỳ, gà, đồ uống</li>
@@ -95,8 +95,8 @@
   <section class="order-bar" id="dat-mon" aria-labelledby="dat-mon-title">
     <div class="wrap order-inner">
       <div>
-        <h2 id="dat-mon-title">Đặt món qua điện thoại, Zalo hoặc Messenger</h2>
-        <p class="order-note">Quán nhận đơn trực tiếp, không qua GrabFood hay ShopeeFood.</p>
+        <h2 id="dat-mon-title">Đặt món online ngay trên web</h2>
+        <p class="order-note">Chọn món, bấm "+ Thêm" rồi gửi đơn qua Messenger hoặc Zalo. Quán không nhận đơn qua GrabFood, ShopeeFood.</p>
       </div>
       <div class="channels" data-channels>
         <a class="chip chip-dark" href="tel:0966422422">Gọi 0966 422 422</a>
@@ -183,8 +183,76 @@
   <span>Gọi đặt món</span>
 </a>
 
+<button class="nut-gio" id="nut-gio" type="button" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2M10 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+  <span>Giỏ hàng · <span id="nut-gio-sl">0</span> món</span>
+  <b id="nut-gio-tong">0₫</b>
+</button>
+
+<dialog class="dlg" id="dlg-mon" aria-labelledby="dm-ten">
+  <form id="dm-form" class="dlg-body">
+    <div class="dlg-head">
+      <h2 id="dm-ten">Món</h2>
+      <button class="x" type="button" id="dm-dong" aria-label="Đóng">×</button>
+    </div>
+    <p class="dm-mota" id="dm-mota"></p>
+    <fieldset id="dm-chon-wrap"><legend>Chọn loại</legend><div class="opts" id="dm-chon"></div></fieldset>
+    <fieldset id="dm-vi-wrap"><legend>Chọn vị</legend><div class="opts opts-2" id="dm-vi"></div></fieldset>
+    <div class="dm-sl">
+      <label for="dm-sl">Số lượng</label>
+      <div class="sl">
+        <button class="sl-btn" type="button" id="dm-tru" aria-label="Bớt 1">−</button>
+        <input id="dm-sl" type="number" min="1" value="1" inputmode="numeric">
+        <button class="sl-btn" type="button" id="dm-cong" aria-label="Thêm 1">+</button>
+      </div>
+    </div>
+    <p class="luuy" id="dm-luuy"></p>
+    <button class="btn btn-dark btn-full" id="dm-them" type="submit">Thêm vào giỏ</button>
+  </form>
+</dialog>
+
+<dialog class="dlg dlg-gio" id="dlg-gio" aria-labelledby="gio-title">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <h2 id="gio-title">Giỏ hàng của bạn</h2>
+      <button class="x" type="button" id="gio-dong" aria-label="Đóng">×</button>
+    </div>
+    <p class="gio-trong" id="gio-trong">Giỏ hàng đang trống. Chọn món ở thực đơn rồi bấm "+ Thêm" nhé.</p>
+    <ul class="gio-ds" id="gio-ds"></ul>
+    <form id="gio-dat" class="gio-dat">
+      <div class="gio-tong"><span>Tạm tính</span><b id="gio-tong">0₫</b></div>
+      <p class="luuy">Phí giao hàng (nếu có) quán sẽ báo khi gọi xác nhận đơn. <button type="button" class="link-btn" id="gio-xoa">Xoá giỏ hàng</button></p>
+      <fieldset class="ht">
+        <legend>Hình thức nhận món</legend>
+        <label class="opt"><input type="radio" name="hinh-thuc" value="Giao tận nơi" checked><span>Giao tận nơi</span></label>
+        <label class="opt"><input type="radio" name="hinh-thuc" value="Đến quán lấy"><span>Đến quán lấy</span></label>
+        <label class="opt"><input type="radio" name="hinh-thuc" value="Ăn tại quán"><span>Ăn tại quán</span></label>
+      </fieldset>
+      <div class="field"><label for="ten-khach">Tên của bạn</label><input id="ten-khach" name="ten-khach" required autocomplete="name"></div>
+      <div class="field"><label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" required pattern="[0-9 +.]{9,15}" autocomplete="tel" inputmode="tel"></div>
+      <div class="field" id="o-dia-chi"><label for="dia-chi">Địa chỉ giao hàng</label><input id="dia-chi" name="dia-chi" autocomplete="street-address"></div>
+      <div class="field"><label for="gio-nhan">Giờ muốn nhận (không bắt buộc)</label><input id="gio-nhan" name="gio-nhan" placeholder="Ví dụ: 18:30"></div>
+      <div class="field"><label for="ghi-chu">Ghi chú (không bắt buộc)</label><textarea id="ghi-chu" name="ghi-chu" rows="2" placeholder="Ví dụ: ít cay, không hành"></textarea></div>
+      <p class="gui-label">Gửi đơn cho quán qua:</p>
+      <div class="gui">
+        <button class="btn btn-dark" type="submit" data-gui="messenger">Messenger</button>
+        <button class="btn btn-dark" type="submit" data-gui="zalo">Zalo</button>
+        <button class="btn btn-outline" type="submit" data-gui="sms">Tin nhắn SMS</button>
+      </div>
+      <div class="gio-xong" id="gio-xong" hidden>
+        <p>Nội dung đơn đã được <b>sao chép</b>. Nếu <span id="gio-xong-kenh">Messenger</span> chưa tự điền sẵn, bạn chỉ cần <b>dán</b> vào ô chat rồi bấm Gửi. Quán sẽ gọi lại để xác nhận.</p>
+        <button class="btn btn-accent btn-full" type="button" id="gio-da-gui">Tôi đã gửi đơn xong</button>
+      </div>
+      <p class="luuy">Hoặc gọi thẳng <a href="tel:0966422422">0966 422 422</a>.</p>
+    </form>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
 <script src="js/config.js"></script>
 <script src="js/menu-data.js"></script>
 <script src="js/main.js"></script>
+<script src="js/cart.js"></script>
 </body>
 </html>

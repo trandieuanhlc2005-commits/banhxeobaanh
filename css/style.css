@@ -8,6 +8,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+button,input,textarea,select{font-family:inherit}
 a{color:inherit}
 h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -126,6 +127,57 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .social{display:flex;gap:18px}
 .social a{color:#D9CBB0}
 
+/* Giỏ hàng */
+.nut-gio{position:fixed;right:24px;bottom:24px;z-index:70;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 22px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);font:inherit;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.nut-gio b{color:var(--accent)}
+.dlg{border:0;padding:0;border-radius:20px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--cream);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg::backdrop{background:rgba(31,26,20,.55)}
+.dlg-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg-head h2{font-size:22px}
+.x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--sand);font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+.dm-mota{margin:0;color:var(--muted);font-size:15px}
+.dlg fieldset{border:0;margin:0;padding:0}
+.dlg legend{font-weight:700;margin-bottom:8px;padding:0}
+.opts{display:grid;gap:8px}
+.opts-2{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:15px}
+.opt b{margin-left:auto;color:var(--clay)}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt input{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.dm-sl{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+.sl{display:flex;align-items:center;gap:6px}
+.sl-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.sl input,.sl-so{width:44px;text-align:center;font:inherit;font-weight:700;font-size:17px;border:0;background:transparent}
+.luuy{margin:0;font-size:13px;color:var(--muted)}
+.luuy:empty{display:none}
+.btn-full{width:100%}
+.gio-trong{margin:0;color:var(--muted)}
+.gio-ds{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.gio-dong{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px}
+.gio-info p{margin:0}
+.gio-ten{font-weight:700}
+.gio-phu{font-size:13px;color:var(--muted)}
+.gio-gia{font-size:13px;color:var(--muted)}
+.gio-thanh{grid-column:1/-1;margin:0;text-align:right;font-weight:700;color:var(--clay)}
+.gio-dat{display:flex;flex-direction:column;gap:12px}
+.gio-tong{display:flex;justify-content:space-between;font-size:18px;padding-top:4px;border-top:1.5px dashed var(--line)}
+.gio-tong b{color:var(--clay)}
+.ht{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ht legend{grid-column:1/-1}
+.ht .opt{font-size:14px;padding:8px 10px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field[hidden]{display:none}
+.field label{font-weight:600;font-size:14px}
+.field input,.field textarea{font:inherit;font-size:16px;padding:11px 14px;border-radius:10px;border:1.5px solid #CDBFA6;background:#fff}
+.gui-label{margin:4px 0 0;font-weight:700}
+.gui{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.gui .btn{padding:10px 8px;font-size:15px}
+.gio-xong{background:var(--green-bg);color:var(--green);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gio-xong p{margin:0;font-size:14px}
+.link-btn{border:0;background:none;padding:0;font:inherit;color:var(--clay);text-decoration:underline;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
+
 /* Nút gọi nổi (điện thoại) */
 .call-fab{display:none}
 
@@ -153,5 +205,10 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
   .section{padding-top:64px}
   .call-fab{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:60;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
   .site-footer{padding-bottom:84px}
+  body.co-gio .call-fab{display:none}
+  .nut-gio{left:16px;right:16px;bottom:16px;justify-content:center}
+  .dlg{width:100%;max-width:100%;max-height:92%;margin:auto 0 0;border-radius:20px 20px 0 0}
+  .ht{grid-template-columns:1fr}
+  .gui{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}

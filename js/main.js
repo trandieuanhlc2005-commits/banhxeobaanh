@@ -38,10 +38,11 @@
     if (m.mota) b.appendChild(el("p", "card-desc", m.mota));
     var f = el("div", "card-foot");
     f.appendChild(el("span", "price", m.gia));
-    var call = el("a", "order", "Đặt món");
-    call.href = "tel:" + Q.hotline;
-    call.setAttribute("aria-label", "Gọi đặt " + m.ten);
-    f.appendChild(call);
+    var add = el("button", "order", "+ Thêm");
+    add.type = "button";
+    add.setAttribute("data-them", m.ten);
+    add.setAttribute("aria-label", "Thêm " + m.ten + " vào giỏ");
+    f.appendChild(add);
     b.appendChild(f);
     a.appendChild(b);
     return a;
