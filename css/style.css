@@ -23,6 +23,8 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .btn-accent{background:var(--accent);color:var(--ink)}
 .btn-dark{background:var(--ink);color:var(--cream)}
 .btn-dark:hover{background:#000}
+.btn-ship{white-space:nowrap;font-size:19px;font-weight:800;padding:12px 24px;text-shadow:0 1px 0 rgba(255,255,255,.55),0 2px 4px rgba(75,42,26,.35);animation:ship-nhay 1.6s ease-in-out infinite}
+@keyframes ship-nhay{0%,100%{box-shadow:0 0 0 0 rgba(242,182,50,.75);filter:brightness(1)}50%{box-shadow:0 0 0 8px rgba(242,182,50,0);filter:brightness(1.15)}}
 .btn-outline{border-color:var(--ink);color:var(--ink)}
 .btn-outline:hover{background:var(--ink);color:var(--cream)}
 
@@ -32,10 +34,11 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand{position:relative;padding-left:128px;min-height:56px}
 .brand-logo{position:absolute;left:0;top:-6px;width:116px;height:116px;border-radius:50%;flex:none;background:#fff;box-shadow:0 6px 18px rgba(31,26,20,.28);border:3px solid #fff}
+.brand span{white-space:nowrap}
 .brand strong{display:block;font-size:18px;font-weight:800}
 .brand small{display:block;font-size:12px;color:#D9CBB0}
 .nav{display:flex;gap:28px;font-weight:500}
-.nav a{text-decoration:none;color:var(--cream);padding:8px 0}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--cream);padding:8px 0}
 .nav a:hover{color:var(--accent)}
 
 /* Hero */
@@ -188,8 +191,8 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
 /* Nút gọi nổi (điện thoại) */
 .call-fab{display:none}
 
+@media (max-width:1100px){.nav{display:none}}
 @media (max-width:900px){
-  .nav{display:none}
   .hero,.story-inner,.visit{grid-template-columns:1fr}
   .hero{padding-top:40px;gap:36px}
   .hero-photos{aspect-ratio:4/3}
@@ -221,4 +224,4 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
   .ht{grid-template-columns:1fr}
   .gui{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn-ship{animation:none}}
