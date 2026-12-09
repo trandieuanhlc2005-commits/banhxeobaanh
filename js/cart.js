@@ -159,7 +159,6 @@
     dong.push("", "Tạm tính: " + tien(tong()));
     dong.push("", "Khách: " + f["ten-khach"].value.trim(), "SĐT: " + f.sdt.value.trim(), "Hình thức: " + ht);
     if (ht === "Giao tận nơi") dong.push("Địa chỉ: " + f["dia-chi"].value.trim());
-    if (f["gio-nhan"].value.trim()) dong.push("Giờ nhận: " + f["gio-nhan"].value.trim());
     if (f["ghi-chu"].value.trim()) dong.push("Ghi chú: " + f["ghi-chu"].value.trim());
     return dong.join("\n");
   }
